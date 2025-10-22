@@ -4,7 +4,12 @@ void main() {
     final var log = new Log() {
         @Override
         public void append(String line) {
-            // TODO
+            throw new UnsupportedOperationException("Not yet implemented.");
+        }
+
+        @Override
+        public String getLog() {
+            throw new UnsupportedOperationException("Not yet implemented.");
         }
     };
 
@@ -21,4 +26,6 @@ void main() {
     } catch (InterruptedException e) {
         throw new RuntimeException(e);
     }
+
+    IO.println(log.getLog());
 }
