@@ -1,16 +1,5 @@
 void main() {
-    final var log = new Log() {
-        @Override
-        public void append(String line) {
-            throw new UnsupportedOperationException("Not yet implemented.");
-        }
-
-        @Override
-        public String getLog() {
-            throw new UnsupportedOperationException("Not yet implemented.");
-        }
-    };
-
+    final var log = new ThreadSafeLog();
     final var random = new Random();
 
     for (final var sensor : List.of(new SensorCamera(log, random), new SensorMicrophone(log, random), new SensorTof(log, random))) {
