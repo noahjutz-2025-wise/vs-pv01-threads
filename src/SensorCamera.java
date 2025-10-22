@@ -1,3 +1,4 @@
+import java.time.ZonedDateTime;
 import java.util.Random;
 
 public class SensorCamera implements Runnable {
@@ -11,7 +12,8 @@ public class SensorCamera implements Runnable {
     @Override
     public void run() {
         for (int i = 0; true; i++) {
-            log.append("SensorCamera: Frame " + i);
+            var time = ZonedDateTime.now().toString();
+            log.append("[" + time + "] SensorCamera: Frame " + i + ": Brightness: " + random.nextFloat());
             try {
                 Thread.sleep(random.nextLong(1000));
             } catch (InterruptedException e) {
