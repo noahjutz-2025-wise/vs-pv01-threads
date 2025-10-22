@@ -1,11 +1,13 @@
 public class ThreadSafeLog implements Log {
+    private String log = "";
+
     @Override
-    public void append(String line) {
-        throw new UnsupportedOperationException("Not yet implemented.");
+    public synchronized void append(String line) {
+        log += "\n" + line;
     }
 
     @Override
-    public String getLog() {
-        throw new UnsupportedOperationException("Not yet implemented.");
+    public synchronized String getLog() {
+        return log;
     }
 }
